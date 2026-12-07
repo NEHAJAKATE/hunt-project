@@ -1,0 +1,681 @@
+@import "tailwindcss";
+@source "../..";
+@source "..";
+
+:root,
+html.dark {
+  --background: #090514;
+  --foreground: #f5f3ff;
+  
+  --surface-primary: #100926;
+  --surface-secondary: #170d38;
+  --surface-elevated: #20124d;
+  --surface-hover: #2c1969;
+  
+  --border-subtle: #2b1754;
+  --border-active: #4c288f;
+  --border-purple: #a855f7;
+  --border-lavender: #c084fc;
+  
+  --brand-purple: #9333ea;
+  --brand-purple-hover: #7e22ce;
+  --brand-violet: #8b5cf6;
+  --brand-lavender: #c084fc;
+  --brand-lavender-light: #e9d5ff;
+  --brand-pink: #ec4899;
+  
+  --text-primary: #fbf9ff;
+  --text-secondary: #c4b5fd;
+  --text-muted: #8b7ca8;
+  
+  --status-success: #10b981;
+  --status-warning: #f59e0b;
+  --status-error: #ef4444;
+}
+
+html.light,
+:root.light,
+.light {
+  --background: #faf8ff;
+  --foreground: #1c0f38;
+  
+  --surface-primary: #ffffff;
+  --surface-secondary: #f5edff;
+  --surface-elevated: #ede2ff;
+  --surface-hover: #e5d4fc;
+  
+  --border-subtle: #ebdcfc;
+  --border-active: #c49eff;
+  --border-purple: #9333ea;
+  --border-lavender: #a855f7;
+  
+  --brand-purple: #7e22ce;
+  --brand-purple-hover: #6b21a8;
+  --brand-violet: #8b5cf6;
+  --brand-lavender: #a855f7;
+  --brand-lavender-light: #f3e8ff;
+  --brand-pink: #db2777;
+  
+  --text-primary: #180b30;
+  --text-secondary: #584180;
+  --text-muted: #806c9e;
+  
+  --status-success: #059669;
+  --status-warning: #d97706;
+  --status-error: #dc2626;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Custom modern scrollbars in deep purple / light lavender */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #31195e;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4c288f;
+}
+
+html.light ::-webkit-scrollbar-thumb {
+  background: #d4bbf5;
+}
+
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: #b692ea;
+}
+
+/* Brain Hunt custom glowing effects in Purple & Lavender */
+.glow-purple {
+  box-shadow: 0 0 25px -4px rgba(168, 85, 247, 0.35);
+}
+
+.glow-lavender {
+  box-shadow: 0 0 25px -4px rgba(192, 132, 252, 0.4);
+}
+
+.glow-subtle {
+  box-shadow: 0 0 16px -2px rgba(147, 51, 234, 0.25);
+}
+
+.glow-pink {
+  box-shadow: 0 0 25px -5px rgba(236, 72, 153, 0.35);
+}
+
+.neural-grid {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(168, 85, 247, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(168, 85, 247, 0.05) 1px, transparent 1px);
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.05);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 4s ease-in-out infinite;
+}
+
+@keyframes floatSmooth {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float {
+  animation: floatSmooth 6s ease-in-out infinite;
+}
+
+@keyframes deepNodeBreathe {
+  0%, 100% { opacity: 0.35; transform: scale(0.94); }
+  50% { opacity: 0.8; transform: scale(1.12); }
+}
+
+.deep-node-breathe {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: deepNodeBreathe 2.4s ease-in-out infinite;
+}
+
+.deep-edge-flow {
+  animation: deepEdgeFlow 1.3s linear infinite;
+}
+
+@keyframes deepEdgeFlow {
+  to { stroke-dashoffset: -40; }
+}
+
+/* Dynamic Floating Feature Stream Marquees */
+@keyframes marqueeLeft {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marqueeRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeft 65s linear infinite;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marqueeRight 70s linear infinite;
+}
+
+.animate-marquee-left-slow {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeft 80s linear infinite;
+}
+
+.animate-marquee-left:hover,
+.animate-marquee-right:hover,
+.animate-marquee-left-slow:hover {
+  animation-play-state: paused;
+}
+
+/* Smooth radial mask to keep the center behind the modal crystal clear and luminous */
+.feature-stream-mask {
+  -webkit-mask-image: radial-gradient(ellipse 720px 520px at 50% 50%, transparent 32%, rgba(0, 0, 0, 0.4) 60%, black 90%);
+  mask-image: radial-gradient(ellipse 720px 520px at 50% 50%, transparent 32%, rgba(0, 0, 0, 0.4) 60%, black 90%);
+}
+
+.feature-stream-mask-light {
+  -webkit-mask-image: radial-gradient(ellipse 740px 540px at 50% 50%, transparent 34%, rgba(0, 0, 0, 0.35) 62%, black 90%);
+  mask-image: radial-gradient(ellipse 740px 540px at 50% 50%, transparent 34%, rgba(0, 0, 0, 0.35) 62%, black 90%);
+}
+
+/* =========================================================
+   LIGHT MODE: Handcrafted White & Lavender Aesthetic Theme
+   ========================================================= */
+
+html.light body {
+  background-color: #faf8ff !important;
+  color: #1c0f38 !important;
+}
+
+/* Primary viewport background override */
+html.light .bg-\[\#090514\],
+html.light .bg-\[\#080414\],
+html.light .bg-\[\#070a12\],
+html.light .bg-\[\#070b14\],
+html.light .bg-\[\#0a0518\],
+html.light .bg-\[\#060910\] {
+  background-color: #faf8ff !important;
+  color: #1c0f38 !important;
+}
+
+/* Main workspace viewport: soft lavender canvas to make pure white cards pop */
+html.light .bg-\[\#0c071d\],
+html.light .bg-\[\#0c061d\] {
+  background-color: #faf8ff !important;
+  border-color: #ede2ff !important;
+  color: #1c0f38 !important;
+}
+
+/* Header & Navigation surfaces */
+html.light .bg-\[\#0c071e\],
+html.light .bg-\[\#0d0620\],
+html.light .bg-\[\#0e0722\],
+html.light .bg-\[\#100926\] {
+  background-color: #ffffff !important;
+  border-color: #ede2ff !important;
+  color: #1c0f38 !important;
+}
+
+/* Card surfaces: Crisp White with soft lavender border and human-crafted shadow */
+html.light [class*="bg-[#12082b]"],
+html.light [class*="bg-[#120a26]"],
+html.light [class*="bg-[#110926]"],
+html.light [class*="bg-[#130a2a]"],
+html.light [class*="bg-[#130a2c]"],
+html.light [class*="bg-[#140a2c]"],
+html.light [class*="bg-[#140b2e]"],
+html.light [class*="bg-[#0a0e1a]"],
+html.light [class*="bg-[#0b0f1c]"],
+html.light [class*="bg-[#0d1222]"],
+html.light [class*="bg-[#080c16]"],
+html.light [class*="bg-[#0f1527]"],
+html.light [class*="bg-[#141d33]"],
+html.light [class*="bg-[#080c14]"],
+html.light [class*="bg-[#0e1322]"],
+html.light [class*="bg-[#0e1424]"],
+html.light [class*="bg-[#0f1524]"],
+html.light .bg-\[\#12082b\],
+html.light .bg-\[\#120a26\],
+html.light .bg-\[\#110926\],
+html.light .bg-\[\#130a2a\],
+html.light .bg-\[\#130a2c\],
+html.light .bg-\[\#140a2c\],
+html.light .bg-\[\#140b2e\],
+html.light .bg-\[\#0a0e1a\],
+html.light .bg-\[\#0b0f1c\],
+html.light .bg-\[\#0d1222\],
+html.light .bg-\[\#080c16\],
+html.light .bg-\[\#0f1527\],
+html.light .bg-\[\#141d33\],
+html.light .bg-\[\#080c14\],
+html.light .bg-\[\#0e1322\],
+html.light .bg-\[\#0e1424\],
+html.light .bg-\[\#0f1524\] {
+  background-color: #ffffff !important;
+  border-color: #ebdcfc !important;
+  color: #1c0f38 !important;
+  box-shadow: 0 4px 20px -2px rgba(147, 51, 234, 0.07), 0 2px 6px -1px rgba(147, 51, 234, 0.03) !important;
+}
+
+/* Secondary interactive surfaces: Soft lavender cream */
+html.light [class*="bg-[#170c38]"],
+html.light [class*="bg-[#180e38]"],
+html.light [class*="bg-[#150a32]"],
+html.light [class*="bg-[#150a2e]"],
+html.light [class*="bg-[#150a2f]"],
+html.light [class*="bg-[#180d38]"],
+html.light [class*="bg-[#1a0f35]"],
+html.light .bg-\[\#170c38\],
+html.light .bg-\[\#170c3a\],
+html.light .bg-\[\#180e38\],
+html.light .bg-\[\#160b36\],
+html.light .bg-\[\#160a36\],
+html.light .bg-\[\#150a32\],
+html.light .bg-\[\#150a2e\],
+html.light .bg-\[\#180d38\] {
+  background-color: #f7f0ff !important;
+  border-color: #e4d4f8 !important;
+  color: #241246 !important;
+}
+
+/* Elevated hover & active items */
+html.light [class*="bg-[#1f0f47]"],
+html.light [class*="bg-[#1f0f46]"],
+html.light [class*="bg-[#1b0d3d]"],
+html.light [class*="bg-[#1e0f42]"],
+html.light [class*="bg-[#1c0f3d]"],
+html.light [class*="bg-[#201046]"],
+html.light [class*="bg-[#21104e]"],
+html.light [class*="bg-[#22124d]"],
+html.light .bg-\[\#1f0f47\],
+html.light .bg-\[\#1f0f46\],
+html.light .bg-\[\#1b0d3d\],
+html.light .bg-\[\#1e0f42\],
+html.light .bg-\[\#1c0f3d\],
+html.light .bg-\[\#1c0f3f\],
+html.light .bg-\[\#1a0d3a\],
+html.light .bg-\[\#1a0f35\],
+html.light .bg-\[\#201046\],
+html.light .bg-\[\#21104e\],
+html.light .bg-\[\#22124d\] {
+  background-color: #eedeff !important;
+  border-color: #cfb7f5 !important;
+  color: #1c0e38 !important;
+}
+
+/* Dark pill badges transformed into light lavender badges */
+html.light .bg-purple-950,
+html.light .bg-purple-950\/80,
+html.light .bg-purple-950\/90,
+html.light .bg-purple-950\/60,
+html.light .bg-slate-800,
+html.light .bg-slate-900 {
+  background-color: #f3e8ff !important;
+  color: #7e22ce !important;
+  border-color: #e9d5ff !important;
+}
+
+html.light .bg-purple-900\/60,
+html.light .bg-purple-900\/80,
+html.light .bg-purple-900\/50 {
+  background-color: #e9d5ff !important;
+  color: #6b21a8 !important;
+  border-color: #d8b4fe !important;
+}
+
+/* Emerald success badges in light mode */
+html.light .bg-emerald-950,
+html.light .bg-emerald-950\/80 {
+  background-color: #ecfdf5 !important;
+  color: #047857 !important;
+  border-color: #a7f3d0 !important;
+}
+
+/* Soft borders */
+html.light .border-purple-900\/40,
+html.light .border-purple-900\/50,
+html.light .border-purple-900\/60,
+html.light .border-purple-800,
+html.light .border-purple-800\/60,
+html.light .border-purple-800\/70,
+html.light .border-purple-800\/80,
+html.light .border-purple-900,
+html.light .border-purple-950,
+html.light .border-slate-800,
+html.light .border-slate-800\/90,
+html.light .border-slate-800\/80,
+html.light .border-slate-800\/60,
+html.light .border-slate-700,
+html.light .border-slate-700\/80 {
+  border-color: #ebdcfc !important;
+}
+
+/* Cyan/sky text override to vibrant violet */
+html.light .text-sky-400,
+html.light .text-sky-300 {
+  color: #7c3aed !important;
+}
+
+/* Sidebar Plan card in light mode */
+html.light aside .bg-\[\#130a2a\] {
+  background-color: #faf5ff !important;
+  border-color: #e4d4f8 !important;
+}
+
+html.light aside .bg-\[\#1e0f42\] {
+  background-color: #f3e8ff !important;
+  color: #6b21a8 !important;
+  border-color: #c084fc !important;
+}
+
+html.light aside .bg-\[\#1e0f42\] * {
+  color: #6b21a8 !important;
+}
+
+/* Brand Gradient Text in Light Mode (Royal purple to electric violet) */
+html.light [class*="bg-clip-text"] {
+  background-image: linear-gradient(to right, #581c87, #7c3aed, #9333ea) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+}
+
+/* Base text readability in light mode */
+html.light .text-white,
+html.light .text-slate-100 {
+  color: #190a33 !important;
+}
+
+html.light .text-purple-100,
+html.light .text-purple-200,
+html.light .text-slate-200 {
+  color: #27144e !important;
+}
+
+html.light .text-purple-200\/70,
+html.light .text-purple-200\/80,
+html.light .text-purple-300,
+html.light .text-purple-300\/70,
+html.light .text-purple-300\/80,
+html.light .text-purple-300\/60,
+html.light .text-slate-400 {
+  color: #553e7c !important;
+}
+
+html.light .text-purple-300\/50,
+html.light .text-purple-300\/40,
+html.light .text-purple-400\/60,
+html.light .text-purple-400\/50,
+html.light .text-purple-400\/40,
+html.light .text-slate-500 {
+  color: #79649c !important;
+}
+
+/* CRITICAL: Primary action buttons with solid or gradient violet/purple must KEEP pure white text and icons */
+html.light button.bg-purple-600,
+html.light button.bg-purple-700,
+html.light button.bg-violet-600,
+html.light button.bg-violet-700,
+html.light button[class*="from-purple-"],
+html.light a[class*="from-purple-"],
+html.light .bg-purple-600,
+html.light .bg-purple-700,
+html.light .bg-violet-600,
+html.light .bg-violet-700 {
+  color: #ffffff !important;
+}
+
+html.light button.bg-purple-600 *,
+html.light button.bg-purple-700 *,
+html.light button.bg-violet-600 *,
+html.light button.bg-violet-700 *,
+html.light button[class*="from-purple-"] *,
+html.light a[class*="from-purple-"] * {
+  color: #ffffff !important;
+}
+
+html.light button[class*="from-purple-"] svg,
+html.light a[class*="from-purple-"] svg,
+html.light button.bg-purple-600 svg,
+html.light button.bg-purple-700 svg {
+  stroke: #ffffff !important;
+  color: #ffffff !important;
+}
+
+/* Secondary & Ghost buttons in light mode */
+html.light .bg-\[\#1a0f35\],
+html.light .bg-\[\#25154d\],
+html.light .bg-\[\#190d38\]\/90 {
+  background-color: #f3e8ff !important;
+  color: #4c1d95 !important;
+  border-color: #d8b4fe !important;
+}
+
+html.light .bg-\[\#1a0f35\]:hover,
+html.light .bg-\[\#25154d\]:hover,
+html.light .bg-\[\#190d38\]\/90:hover {
+  background-color: #e9d5ff !important;
+  color: #3b0764 !important;
+}
+
+html.light .bg-\[\#1a0f35\] *,
+html.light .bg-\[\#25154d\] * {
+  color: #4c1d95 !important;
+}
+
+/* OTP Verification code banner in Light Mode */
+html.light .from-purple-950\/90.via-\[\#231247\].to-purple-950\/90 {
+  background: linear-gradient(135deg, #f5edff 0%, #ede0ff 50%, #f7efff 100%) !important;
+  border-color: #c084fc !important;
+  box-shadow: 0 8px 30px -4px rgba(168, 85, 247, 0.2) !important;
+}
+
+html.light .bg-\[\#150a2f\] {
+  background-color: #ffffff !important;
+  border-color: #d8b4fe !important;
+  box-shadow: inset 0 1px 3px rgba(147, 51, 234, 0.05) !important;
+}
+
+html.light .bg-\[\#150a2f\] .text-white {
+  color: #6b21a8 !important;
+}
+
+/* Inputs in light mode */
+html.light input[type="text"],
+html.light input[type="email"],
+html.light input[type="password"],
+html.light select,
+html.light textarea {
+  background-color: #ffffff !important;
+  border-color: #cfb7f5 !important;
+  color: #1c0f38 !important;
+  box-shadow: 0 1px 2px rgba(147, 51, 234, 0.04) !important;
+}
+
+html.light input:focus,
+html.light select:focus,
+html.light textarea:focus {
+  border-color: #9333ea !important;
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.15) !important;
+}
+
+html.light input::placeholder {
+  color: #9b86be !important;
+}
+
+/* Terminal & Code blocks retain rich, high-contrast lavender-tinted dark surface */
+html.light pre,
+html.light code.block,
+html.light .bg-black\/60,
+html.light .bg-black\/80 {
+  background-color: #160c2e !important;
+  color: #f3e8ff !important;
+  border-color: #3b1d75 !important;
+}
+
+html.light pre *,
+html.light .bg-black\/60 *,
+html.light .bg-black\/80 * {
+  color: #e9d5ff !important;
+}
+
+/* Light mode neural grid */
+html.light .neural-grid {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(147, 51, 234, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(147, 51, 234, 0.08) 1px, transparent 1px);
+}
+
+/* Light mode glows */
+html.light .glow-purple {
+  box-shadow: 0 4px 24px -2px rgba(147, 51, 234, 0.16) !important;
+}
+
+html.light .glow-lavender {
+  box-shadow: 0 4px 24px -2px rgba(168, 85, 247, 0.22) !important;
+}
+
+/* Light mode sidebar active state */
+html.light .bg-gradient-to-r.from-purple-900\/60 {
+  background: linear-gradient(to right, rgba(233, 213, 255, 0.85), rgba(245, 238, 255, 0.3)) !important;
+  color: #581c87 !important;
+  border-left-color: #9333ea !important;
+}
+
+html.light .bg-gradient-to-r.from-purple-900\/60 svg {
+  color: #7e22ce !important;
+  stroke: #7e22ce !important;
+}
+
+/* Light mode sidebar regular items hover */
+html.light aside a:hover {
+  background-color: #f3e8ff !important;
+  color: #27144e !important;
+}
+
+/* Light mode tooltips, flyouts, and command palette */
+html.light .shadow-2xl {
+  box-shadow: 0 20px 45px -10px rgba(107, 33, 168, 0.12), 0 0 0 1px rgba(192, 132, 252, 0.25) !important;
+}
+
+/* ========================================================
+   CRITICAL: ISOLATE & PROTECT DARK LOGIN COCKPIT
+   Ensures text and inputs stay crisp, dark, and high-contrast
+   even when html.light is active on the page.
+   ======================================================== */
+html.light .bh-login-card,
+.bh-login-card {
+  background-color: rgba(13, 7, 34, 0.96) !important;
+  color: #f1f5f9 !important;
+}
+
+html.light .bh-login-card .text-white,
+.bh-login-card .text-white {
+  color: #ffffff !important;
+}
+
+html.light .bh-login-card .text-purple-100,
+.bh-login-card .text-purple-100 {
+  color: #f3e8ff !important;
+}
+
+html.light .bh-login-card .text-purple-200,
+.bh-login-card .text-purple-200 {
+  color: #e9d5ff !important;
+}
+
+html.light .bh-login-card .text-purple-300,
+.bh-login-card .text-purple-300 {
+  color: #d8b4fe !important;
+}
+
+html.light .bh-login-card .text-purple-400,
+.bh-login-card .text-purple-400 {
+  color: #c084fc !important;
+}
+
+html.light .bh-login-card input[type="text"],
+html.light .bh-login-card input[type="email"],
+html.light .bh-login-card input[type="password"],
+.bh-login-card input[type="text"],
+.bh-login-card input[type="email"],
+.bh-login-card input[type="password"] {
+  background-color: #170d38 !important;
+  border-color: rgba(168, 85, 247, 0.45) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35) !important;
+}
+
+html.light .bh-login-card input::placeholder,
+.bh-login-card input::placeholder {
+  color: rgba(216, 180, 254, 0.45) !important;
+}
+
+html.light .bh-login-card input:focus,
+.bh-login-card input:focus {
+  border-color: #c084fc !important;
+  box-shadow: 0 0 0 2px rgba(192, 132, 252, 0.4) !important;
+}
+
+html.light .bh-login-card .bh-social-btn,
+.bh-login-card .bh-social-btn {
+  background-color: #180e38 !important;
+  border-color: rgba(147, 51, 234, 0.5) !important;
+  color: #f3e8ff !important;
+}
+
+html.light .bh-login-card .bh-social-btn:hover,
+.bh-login-card .bh-social-btn:hover {
+  background-color: #261458 !important;
+  border-color: rgba(192, 132, 252, 0.7) !important;
+  color: #ffffff !important;
+}
+
