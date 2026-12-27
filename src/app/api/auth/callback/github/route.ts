@@ -9,7 +9,7 @@ export async function GET(request: NextRequest) {
   const expectedState = request.cookies.get("brainhunt_github_state")?.value;
 
   if (error || !code || !state || !expectedState || !safeEqual(state, expectedState)) {
-    return NextResponse.redirect(`${origin}/?error=${error || "oauth_failed"}`);
+    return NextResponse.redirect(`${origin}/?error=${encodeURIComponent(error || "oauth_failed")}`);
   }
 
   const clientId = process.env.GITHUB_CLIENT_ID;

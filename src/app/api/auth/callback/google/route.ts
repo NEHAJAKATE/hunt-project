@@ -9,7 +9,7 @@ export async function GET(request: NextRequest) {
   const expectedState = request.cookies.get("brainhunt_google_state")?.value;
 
   if (error || !code || !state || !expectedState || !safeEqual(state, expectedState)) {
-    return NextResponse.redirect(`${origin}/?error=${error || "google_oauth_failed"}`);
+    return NextResponse.redirect(`${origin}/?error=${encodeURIComponent(error || "google_oauth_failed")}`);
   }
 
   const clientId = process.env.GOOGLE_CLIENT_ID;
@@ -41,7 +41,7 @@ export async function GET(request: NextRequest) {
     }
 
     // 2. Fetch authenticated Google user profile
-    const userResponse = await fetch("https://www.googleapis.com/oauth2/v2/userinfo", {
+    const userResponse = await fetch("https://openidconnect.googleapis.com/v1/userinfo", {
       headers: { Authorization: `Bearer ${tokenData.access_token}` },
     });
 

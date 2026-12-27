@@ -50,7 +50,7 @@ function moduleName(path: string) {
 }
 
 function resolveImport(importer: string, specifier: string, paths: Map<string, string>, byName: Map<string, string>) {
-  let base: string | null = null;
+  let bases: string[] = [];
   if (specifier.startsWith(".")) {
     const segments = importer.split("/").slice(0, -1);
     for (const part of specifier.split("/")) {
@@ -58,14 +58,16 @@ function resolveImport(importer: string, specifier: string, paths: Map<string, s
       if (part === "..") segments.pop();
       else segments.push(part);
     }
-    base = segments.join("/");
+    bases = [segments.join("/")];
   } else if (specifier.startsWith("@/")) {
-    base = specifier.slice(2);
+    // "@/" usually points to src/, but some projects map it to the root folder.
+    bases = [`src/${specifier.slice(2)}`, specifier.slice(2)];
   } else if (specifier.startsWith("/")) {
-    base = specifier.slice(1);
+    bases = [specifier.slice(1)];
   }
 
-  if (base) {
+  for (const base of bases) {
+    if (!base) continue;
     const normalized = base.replace(/\\/g, "/").replace(/^\.\//, "");
     const candidates = [normalized, ...extensions.map((extension) => `${normalized}${extension}`)];
     for (const extension of extensions) candidates.push(`${normalized}/index${extension}`);

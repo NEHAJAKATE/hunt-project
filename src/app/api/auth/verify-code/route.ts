@@ -12,7 +12,9 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: false, message: "Authentication storage is not configured." }, { status: 503 });
     }
 
-    const { email, code } = await request.json();
+    const body = await request.json().catch(() => null);
+    const email = body?.email;
+    const code = body?.code;
 
     if (typeof email !== "string" || typeof code !== "string" || !/^\d{6}$/.test(code)) {
       return NextResponse.json(

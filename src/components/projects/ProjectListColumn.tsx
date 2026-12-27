@@ -54,12 +54,14 @@ export function ProjectListColumn() {
           path: file.webkitRelativePath || file.name,
           content: await file.text(),
         })));
+        let folderName = "";
         const firstParts = files.map(({ path }) => path.split("/")[0]);
         if (firstParts.length && firstParts.every((part) => part === firstParts[0]) &&
           files.every(({ path }) => path.includes("/"))) {
+          folderName = firstParts[0];
           files = files.map(({ path, content }) => ({ path: path.slice(firstParts[0].length + 1), content }));
         }
-        projectName ||= files[0]?.path.split("/")[0] || "Local project";
+        projectName ||= folderName || "Local project";
       } else {
         const imported = await fetchPublicGitHubProject(githubUrl);
         files = imported.files;

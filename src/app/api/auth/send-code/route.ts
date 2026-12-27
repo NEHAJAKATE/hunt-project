@@ -4,14 +4,14 @@ import { hasSessionSecret } from "@/lib/authSession";
 
 export async function POST(request: Request) {
   try {
-    const { email } = await request.json();
-
     const origin = request.headers.get("origin");
     if (origin && new URL(origin).host !== request.headers.get("host")) {
       return NextResponse.json({ success: false, message: "Invalid request origin." }, { status: 403 });
     }
 
-    if (!email || typeof email !== "string" || !email.includes("@")) {
+    const body = await request.json().catch(() => null);
+    const email = body?.email;
+    if (typeof email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       return NextResponse.json(
         { success: false, message: "A valid email address is required." },
         { status: 400 }
@@ -22,6 +22,13 @@ export async function POST(request: Request) {
     if (!resendApiKey) {
       return NextResponse.json(
         { success: false, message: "Email delivery is not configured. Set RESEND_API_KEY and EMAIL_FROM in the server environment." },
+        { status: 503 },
+      );
+    }
+    const emailSender = process.env.EMAIL_FROM;
+    if (!emailSender) {
+      return NextResponse.json(
+        { success: false, message: "Email sender is not configured. Set EMAIL_FROM to an address on a domain verified with Resend." },
         { status: 503 },
       );
     }
@@ -45,15 +52,6 @@ export async function POST(request: Request) {
       return NextResponse.json(
         { success: false, message: "Please wait 45 seconds before requesting another code." },
         { status: 429 },
-      );
-    }
-
-    const emailSender = process.env.EMAIL_FROM;
-    if (!emailSender) {
-      await deleteOtp(normalizedEmail).catch(() => undefined);
-      return NextResponse.json(
-        { success: false, message: "Email sender is not configured. Set EMAIL_FROM to an address on a domain verified with Resend." },
-        { status: 503 },
       );
     }
 

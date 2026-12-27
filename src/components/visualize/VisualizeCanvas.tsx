@@ -82,10 +82,9 @@ export function VisualizeCanvas({ onBack, project }: { onBack?: () => void; proj
 
   const edges = useMemo<DeepEdge[]>(() => {
     const idByName = new Map<string, string>();
-    for (const { file } of projectFiles) {
-      idByName.set(file.name.toLowerCase(), fileId(file));
-      idByName.set(file.path.toLowerCase(), fileId(file));
-    }
+    for (const { file } of projectFiles) idByName.set(file.name.toLowerCase(), fileId(file));
+    // Paths are added last so an exact path always wins over a file with the same name.
+    for (const { file } of projectFiles) idByName.set(file.path.toLowerCase(), fileId(file));
     const result: DeepEdge[] = [];
     const seen = new Set<string>();
     for (const { file } of projectFiles) {
@@ -183,6 +182,7 @@ export function VisualizeCanvas({ onBack, project }: { onBack?: () => void; proj
     const term = query.trim().toLowerCase();
     return !term || file.name.toLowerCase().includes(term) || file.path.toLowerCase().includes(term) || moduleName.toLowerCase().includes(term);
   });
+  const nodeById = new Map(nodes.map((node) => [node.id, node]));
   const visibleIds = new Set(visibleNodes.map((node) => node.id));
   const visibleEdges = edges.filter((edge) => visibleIds.has(edge.source) && visibleIds.has(edge.target));
   const selectedIncoming = selectedId ? edges.filter((edge) => edge.target === selectedId).length : 0;
@@ -346,8 +346,8 @@ export function VisualizeCanvas({ onBack, project }: { onBack?: () => void; proj
             </defs>
             <g transform={`translate(${pan.x} ${pan.y}) translate(${WIDTH / 2} ${HEIGHT / 2}) scale(${zoom}) translate(${-WIDTH / 2} ${-HEIGHT / 2})`}>
               {visibleEdges.map((edge, index) => {
-                const source = nodes.find((node) => node.id === edge.source);
-                const target = nodes.find((node) => node.id === edge.target);
+                const source = nodeById.get(edge.source);
+                const target = nodeById.get(edge.target);
                 if (!source || !target) return null;
                 const dx = target.x - source.x;
                 const dy = target.y - source.y;

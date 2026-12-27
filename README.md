@@ -415,13 +415,15 @@ There is no project indexing API, AI proxy, MCP API, GraphQL API, REST code-inte
 
 ### Requirements
 
-- Node.js compatible with the installed Next.js 16 release.
+- Node.js 20.9 or newer (required by the installed Next.js 16 release).
 - npm.
 - Internet access is needed for dependency installation and public GitHub imports. Email/OAuth require the corresponding external service configuration.
 
 ### Installation and development
 
 ```bash
+git clone https://github.com/NEHAJAKATE/hunt-project.git
+cd hunt-project
 npm install
 npm run dev
 ```
