@@ -29,6 +29,7 @@ function getInitialAuthError(): string {
     google_credentials_missing: "Google OAuth credentials are missing. Check your server environment configuration.",
     github_credentials_missing: "GitHub OAuth credentials are missing. Check your server environment configuration.",
     verified_email_required: "The provider did not return a verified email address. Verify an email with your provider and try again.",
+    access_denied: "Sign-in was cancelled. Please try again.",
     oauth_failed: "Sign-in was cancelled or could not be completed. Please try again.",
     google_oauth_failed: "Google sign-in was cancelled or could not be completed. Please try again.",
     oauth_server_error: "GitHub sign-in could not be completed. Please try again.",
@@ -156,6 +157,7 @@ export function WelcomeModal() {
   const handleOtpDigitChange = (index: number, val: string) => {
     const enteredDigits = val.replace(/[^0-9]/g, "").slice(0, 6 - index);
     const newDigits = [...otpDigits];
+    if (!enteredDigits) newDigits[index] = "";
     enteredDigits.split("").forEach((digit, offset) => {
       newDigits[index + offset] = digit;
     });

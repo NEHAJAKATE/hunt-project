@@ -18,6 +18,7 @@ import {
 export default function DashboardPage() {
   const { projects, activities, setActiveProject } = useApp();
 
+  const localCount = projects.filter((p) => !p.isCloudOnly).length;
   const totalNodes = projects.reduce((acc, p) => acc + p.stats.nodes, 0);
 
   return (
@@ -50,7 +51,7 @@ export default function DashboardPage() {
                   {projects.length}
                 </div>
                 <div className="text-[11px] text-emerald-400">
-                  1 local · {projects.length - 1} cloud hosted
+                  {localCount} local · {projects.length - localCount} cloud hosted
                 </div>
               </div>
 

@@ -56,6 +56,15 @@ interface AppContextType {
   logout: () => void;
 }
 
+// Saving can fail when browser storage is full or blocked; the app should keep running.
+function saveToStorage(key: string, value: string) {
+  try {
+    localStorage.setItem(key, value);
+  } catch (e) {
+    console.error(e);
+  }
+}
+
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
@@ -143,7 +152,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const setTheme = (t: "dark" | "light") => {
     setThemeState(t);
     if (typeof window !== "undefined") {
-      localStorage.setItem("brainhunt_theme", t);
+      saveToStorage("brainhunt_theme", t);
       if (t === "light") {
         document.documentElement.classList.add("light");
         document.documentElement.classList.remove("dark");
@@ -180,13 +189,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   // Save to localStorage only AFTER hydration to avoid wiping existing cache
   useEffect(() => {
     if (isHydrated && typeof window !== "undefined") {
-      localStorage.setItem("brainhunt_projects", JSON.stringify(projects));
+      saveToStorage("brainhunt_projects", JSON.stringify(projects));
     }
   }, [projects, isHydrated]);
 
   useEffect(() => {
     if (isHydrated && typeof window !== "undefined") {
-      localStorage.setItem("brainhunt_user", JSON.stringify(user));
+      saveToStorage("brainhunt_user", JSON.stringify(user));
     }
   }, [user, isHydrated]);
 
@@ -441,7 +450,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const logout = () => {
     setIsAuthenticated(false);
-    void fetch("/api/auth/session", { method: "DELETE" });
+    fetch("/api/auth/session", { method: "DELETE" }).catch((e) => console.error(e));
   };
 
   return (

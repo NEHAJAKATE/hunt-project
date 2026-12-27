@@ -137,7 +137,7 @@ export function BrainHuntAiDrawer() {
                 {showKeyInput && (
                   <form onSubmit={handleSaveKey} className="pt-2 space-y-2 animate-in fade-in">
                     <input
-                      type="text"
+                      type="password"
                       placeholder="Paste AIzaSy... key"
                       value={apiKeyInput}
                       onChange={(e) => setApiKeyInput(e.target.value)}

@@ -20,6 +20,7 @@ export function BlueprintModulesView({
   const [explainPrompt, setExplainPrompt] = useState<string | null>(null);
 
   const handleExplain = (file: BlueprintFile) => {
+    setSelectedFile(file);
     setExplainPrompt(`${file.path} has ${file.connections.length} detected outgoing file dependencies in this imported project.`);
   };
 
@@ -75,6 +76,7 @@ export function BlueprintModulesView({
                   onClick={() => {
                     setSelectedModule(mod);
                     setSelectedFile(mod.files[0] || null);
+                    setExplainPrompt(null);
                   }}
                   className={`text-left p-4 rounded-2xl border transition-all cursor-pointer ${
                     isSelected
@@ -127,7 +129,10 @@ export function BlueprintModulesView({
                   return (
                     <div
                       key={file.path}
-                      onClick={() => setSelectedFile(file)}
+                      onClick={() => {
+                        setSelectedFile(file);
+                        setExplainPrompt(null);
+                      }}
                       className={`p-3 rounded-xl border cursor-pointer transition-all flex items-center justify-between ${
                         isFileSelected
                           ? "bg-[#1f0f47] border-purple-500 text-white shadow-[0_0_12px_rgba(168,85,247,0.25)]"

@@ -32,7 +32,7 @@ export function ProjectWorkbenchView({
 }) {
   const { linkLocalFolder, setIsAiDrawerOpen } = useApp();
   const [showFolderModal, setShowFolderModal] = useState(false);
-  const [folderInput, setFolderInput] = useState("C:\\Users\\ASUS\\OneDrive\\Desktop\\BrainHunt");
+  const [folderInput, setFolderInput] = useState("");
   const [openAccordion, setOpenAccordion] = useState<string | null>("Determinism");
   
   // Interactive Modals & Menus
@@ -266,7 +266,7 @@ export function ProjectWorkbenchView({
             </div>
             <div className="text-[11px] text-purple-300/70 leading-snug">
               Built {project.syncStatus.localBrain.builtDaysAgo}d ago<br />
-              commit not recorded<br />
+              {project.syncStatus.localBrain.commitRecorded ? "commit recorded" : "commit not recorded"}<br />
               <span className="text-emerald-400 flex items-center gap-1 mt-0.5">
                 ✓ Matches the source
               </span>
@@ -301,8 +301,8 @@ export function ProjectWorkbenchView({
                 {project.syncStatus.gitHubBrain.label}
               </span>
             </div>
-            <div className="text-[11px] text-purple-300/70 leading-snug">
-              This project has no GitHub origin
+            <div className="text-[11px] text-purple-300/70 leading-snug break-words">
+              {project.syncStatus.gitHubBrain.repoUrl ?? "This project has no GitHub origin"}
             </div>
           </div>
         </div>
@@ -571,6 +571,7 @@ export function ProjectWorkbenchView({
               <input
                 type="text"
                 required
+                placeholder="C:\path\to\your\project"
                 value={folderInput}
                 onChange={(e) => setFolderInput(e.target.value)}
                 className="w-full bg-[#180e38] border border-purple-700/60 rounded-xl px-3.5 py-2.5 text-xs text-white font-mono"
